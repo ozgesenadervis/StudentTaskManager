@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+    
+<head>
+    <meta charset="UTF-8">
+    <title>Student Task Manager</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Student Task Manager</h1>
+        <p>Manage your study tasks easily!</p>
+        <div class="task-form">
+            <h2>Add New Task</h2>
+            <form action="TaskServlet" method="post">
+                <input type="text" name="title"
+                    placeholder="Enter task title"
+                    maxlength="100"
+                    required>
+                <textarea name="description"
+                    placeholder="Enter task description"
+                    maxlength="500"></textarea>
+                <input type="date" name="deadline"
+                    id="deadline"
+                    required>
+                <div class="priority-section">
+                    <label for="priority">Priority:</label>
+                    <select name="priority" id="priority" required>
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+
+                <div class="submit-section">
+                    <button type="submit">Add Task</button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="task-list-link">
+            <a href="TaskListServlet">View My Tasks</a>
+        </div>
+        <div class="task-list-link">
+            <a href="DashboardServlet">View Dashboard</a>
+        </div>
+    </div>
+    <script>
+        const deadlineInput = document.getElementById("deadline");
+        function updateMinimumDate() {
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            const todayString = year + "-" + month + "-" + day;
+            deadlineInput.min = todayString;
+        }
+        updateMinimumDate();
+    </script>
+</body>
+
+</html>
